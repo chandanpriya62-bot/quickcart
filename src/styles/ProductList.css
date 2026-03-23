@@ -1,19 +1,23 @@
-.product-list {
-  padding: 20px 0;
-}
-
-.section-title {
-  font-size: 2rem;
-  margin-bottom: 30px;
-  color: #333;
-  text-align: center;
-}
-
 .product-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 25px;
   padding: 10px;
+}
+
+.search-results {
+  text-align: center;
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.no-results {
+  text-align: center;
+  font-size: 1.3rem;
+  color: #999;
+  padding: 60px 20px;
 }
 
 @media (max-width: 768px) {

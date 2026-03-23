@@ -1,76 +1,65 @@
 import React from 'react';
-import '../styles/CartSidebar.css';
+import { Link } from 'react-router-dom';
+import { useCart } from '../context/CartContext';
 
-function CartSidebar({ isOpen, onClose, cart, onUpdateQuantity, onRemoveItem }) {
-  const calculateTotal = () => {
-    return cart.reduce((total, item) => total + item.price * item.quantity, 0);
-  };
+function CartSidebar() {
+  const {
+    isCartOpen,
+    toggleCart,
+    cart,
+    updateQuantity,
+    removeFromCart,
+    getTotalPrice,
+  } = useCart();
 
   return (
-    <div className={`cart-sidebar ${isOpen ? 'open' : ''}`}>
+    <div className={`cart-sidebar ${isCartOpen ? 'open' : ''}`}>
       <div className="cart-header">
         <h2>Your Cart</h2>
-        <button onClick={onClose} className="close-btn">✕</button>
+        <button onClick={toggleCart}>✕</button>
       </div>
 
-      <div className="cart-items">
-        {cart.length === 0 ? (
-          <p className="empty-cart">Your cart is empty</p>
-        ) : (
-          cart.map((item) => (
-            <div key={item.id} className="cart-item">
-              <img
-                src={item.image}
-                alt={item.name}
-                className="cart-item-image"
-              />
+      {cart.length === 0 ? (
+        <p className="empty-cart">Your cart is empty</p>
+      ) : (
+        <>
+          <div className="cart-items">
+            {cart.map((item) => (
+              <div className="cart-item" key={item.id}>
+                <img src={item.image} alt={item.name} className="cart-item-image" />
 
-              <div className="cart-item-details">
-                <h4 className="cart-item-name">{item.name}</h4>
-                <p className="cart-item-price">${item.price.toFixed(2)}</p>
-                <p className="cart-item-subtotal">
-                  Subtotal: ${(item.price * item.quantity).toFixed(2)}
-                </p>
-              </div>
+                <div className="cart-item-info">
+                  <h4>{item.name}</h4>
+                  <p>₹{item.price}</p>
 
-              <div className="cart-item-actions">
-                <div className="quantity-controls">
-                  <button
-                    className="quantity-btn"
-                    onClick={() => onUpdateQuantity(item.id, item.quantity - 1)}
-                  >
-                    −
-                  </button>
-
-                  <span className="quantity-display">{item.quantity}</span>
+                  <div className="quantity-controls">
+                    <button onClick={() => updateQuantity(item.id, item.quantity - 1)}>
+                      -
+                    </button>
+                    <span>{item.quantity}</span>
+                    <button onClick={() => updateQuantity(item.id, item.quantity + 1)}>
+                      +
+                    </button>
+                  </div>
 
                   <button
-                    className="quantity-btn"
-                    onClick={() => onUpdateQuantity(item.id, item.quantity + 1)}
+                    className="remove-btn"
+                    onClick={() => removeFromCart(item.id)}
                   >
-                    +
+                    Remove
                   </button>
                 </div>
-
-                <button
-                  className="remove-btn"
-                  onClick={() => onRemoveItem(item.id)}
-                >
-                  Remove
-                </button>
               </div>
-            </div>
-          ))
-        )}
-      </div>
-
-      {cart.length > 0 && (
-        <div className="cart-footer">
-          <div className="cart-total">
-            <span>Total:</span>
-            <span>${calculateTotal().toFixed(2)}</span>
+            ))}
           </div>
-        </div>
+
+          <div className="cart-footer">
+            <h3>Total: ₹{getTotalPrice()}</h3>
+            <Link to="/cart" onClick={toggleCart} className="view-cart-btn">
+              View Full Cart
+            </Link>
+          </div>
+        </>
       )}
     </div>
   );
